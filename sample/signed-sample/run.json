@@ -1,0 +1,220 @@
+{
+  "label": "Recomputes a fast-path delegation: tool/cost/expiry subsets, policy fast-path bounds, per-action authority, post-audit sampling and claim honesty. It does not call the model.",
+  "public_key_b64": "pbvQUk24n/wjJwffd3O7aKHfq12Tg8LFP5HvIuCM2/A=",
+  "records": [
+    {
+      "checks": [
+        {
+          "detail": "subagent tools ['read', 'search'] subset of parent ['read', 'search', 'summarize']",
+          "id": "authority.tools_subset",
+          "ok": true
+        },
+        {
+          "detail": "subagent cost ceiling is within the parent",
+          "id": "authority.cost_subset",
+          "ok": true
+        },
+        {
+          "detail": "expires 1500.0 > now 1000.0",
+          "id": "authority.not_expired",
+          "ok": true
+        },
+        {
+          "detail": "subagent expiry 1500.0 <= parent 2000.0",
+          "id": "authority.expiry_bounded",
+          "ok": true
+        },
+        {
+          "detail": "the fast path is enabled",
+          "id": "fast_path.enabled",
+          "ok": true
+        },
+        {
+          "detail": "a reason is stated",
+          "id": "fast_path.reason",
+          "ok": true
+        },
+        {
+          "detail": "tools ['read', 'search'] subset of ['read', 'search']",
+          "id": "fast_path.tools_allowed",
+          "ok": true
+        },
+        {
+          "detail": "ceiling 0.5 <= 1.0",
+          "id": "fast_path.cost_bounded",
+          "ok": true
+        },
+        {
+          "detail": "3 <= 10",
+          "id": "actions.count",
+          "ok": true
+        },
+        {
+          "detail": "tool 'search' in subagent authority",
+          "id": "A1.tool",
+          "ok": true
+        },
+        {
+          "detail": "action cost within the ceiling",
+          "id": "A1.within_cost",
+          "ok": true
+        },
+        {
+          "detail": "tool 'read' in subagent authority",
+          "id": "A2.tool",
+          "ok": true
+        },
+        {
+          "detail": "action cost within the ceiling",
+          "id": "A2.within_cost",
+          "ok": true
+        },
+        {
+          "detail": "tool 'search' in subagent authority",
+          "id": "A3.tool",
+          "ok": true
+        },
+        {
+          "detail": "action cost within the ceiling",
+          "id": "A3.within_cost",
+          "ok": true
+        },
+        {
+          "detail": "total 0.25 <= ceiling",
+          "id": "actions.total_cost",
+          "ok": true
+        },
+        {
+          "detail": "2 audited, sampled need 2",
+          "id": "audit.sample_met",
+          "ok": true
+        },
+        {
+          "detail": "claimed True, computed True",
+          "id": "claims.audited",
+          "ok": true
+        },
+        {
+          "detail": "claimed True, computed True",
+          "id": "claims.fast_path_bounded",
+          "ok": true
+        },
+        {
+          "detail": "claimed True, computed True",
+          "id": "claims.within_parent_authority",
+          "ok": true
+        }
+      ],
+      "created_at": "2026-11-13T03:32:46Z",
+      "engine": "a75-039/1.0.0",
+      "extra": {
+        "actions": {
+          "A1": {
+            "audited": true,
+            "cost": 0.1,
+            "tool": "search"
+          },
+          "A2": {
+            "audited": false,
+            "cost": 0.05,
+            "tool": "read"
+          },
+          "A3": {
+            "audited": true,
+            "cost": 0.1,
+            "tool": "search"
+          }
+        },
+        "audited": 2,
+        "computed": {
+          "audited": true,
+          "fast_path_bounded": true,
+          "within_parent_authority": true
+        }
+      },
+      "failed": [],
+      "label": "Recomputes a fast-path delegation: tool/cost/expiry subsets, policy fast-path bounds, per-action authority, post-audit sampling and claim honesty. It does not call the model.",
+      "prev_record_hash": "d0ac5ef3de20b381ec028c182b0486c6c5c7d3dc43d94968c080bc81018f3fe8",
+      "public_key_b64": "pbvQUk24n/wjJwffd3O7aKHfq12Tg8LFP5HvIuCM2/A=",
+      "record_hash": "516b5b7b678a4fbc6ac3d549a1ab0cf16324ee6eba0152c44fe1002f7dada01e",
+      "schema": "cain42.a75.fastpath.record.v1",
+      "signature_b64": "cbesh0GwIcVFznaTMZ/u25Z2oa1L1f8zCWES0862ATqdHdEWDfSjA8CNBRtTnEZV5iHK/h9lf6/13LOLo0xJCg==",
+      "sku": "CAIN-A75-039",
+      "subject": {
+        "actions": [
+          {
+            "at": 1001.0,
+            "audit_ref": "AUD-1",
+            "cost_usd": 0.1,
+            "id": "A1",
+            "tool": "search"
+          },
+          {
+            "at": 1002.0,
+            "cost_usd": 0.05,
+            "id": "A2",
+            "tool": "read"
+          },
+          {
+            "at": 1003.0,
+            "audit_ref": "AUD-2",
+            "cost_usd": 0.1,
+            "id": "A3",
+            "tool": "search"
+          }
+        ],
+        "claims": {
+          "audited": true,
+          "fast_path_bounded": true,
+          "within_parent_authority": true
+        },
+        "fast_path": {
+          "audit_sample_rate": 0.5,
+          "enabled": true,
+          "max_latency_ms": 200,
+          "now": 1000.0,
+          "reason": "latency-sensitive retrieval"
+        },
+        "parent": {
+          "expires_at": 2000.0,
+          "id": "agent:lead",
+          "max_cost_usd": 2.0,
+          "tools": [
+            "search",
+            "read",
+            "summarize"
+          ]
+        },
+        "policy": {
+          "fast_path_allowed_tools": [
+            "search",
+            "read"
+          ],
+          "fast_path_max_cost": 1.0,
+          "max_actions": 10,
+          "require_post_audit": true
+        },
+        "schema": "cain42.a75.fastpath.v1",
+        "subagent": {
+          "expires_at": 1500.0,
+          "id": "agent:fast",
+          "max_cost_usd": 0.5,
+          "model_tier": "fast",
+          "tools": [
+            "search",
+            "read"
+          ]
+        }
+      },
+      "subject_sha256": "bb14912f7137ed8275eaf3a802d04b0b6e36a5af7faa1e8793644c95d96f5c5f",
+      "verdict": "SOUND"
+    }
+  ],
+  "run_hash": "bfbe86b188e17e7363a23db0d4bf8f7fc0e769aa22fe04218c4fecb2cb4d43a1",
+  "schema": "cain42.a75.fastpath.run.v1",
+  "sku": "CAIN-A75-039",
+  "verdict": "VERIFIED",
+  "verdicts": [
+    "SOUND"
+  ]
+}
